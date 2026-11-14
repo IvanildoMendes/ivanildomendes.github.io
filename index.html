@@ -26,6 +26,7 @@
             margin: 0 auto;
             padding: 20px;
             flex: 1;
+            width: 100%;
         }
 
         /* Cabeçalho com relógio */
@@ -132,6 +133,7 @@
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 25px;
             margin-bottom: 30px;
+            align-items: start;
         }
 
         .category {
@@ -180,6 +182,7 @@
             border-radius: 10px;
             transition: all 0.3s;
             background: rgba(102, 126, 234, 0.05);
+            word-break: break-word;
         }
 
         .links-list a:hover {
@@ -215,6 +218,7 @@
             display: flex;
             gap: 30px;
             flex-wrap: wrap;
+            align-items: center;
         }
 
         .buscador-list span {
@@ -254,12 +258,17 @@
                 text-align: center;
             }
 
+            .search-section {
+                border-radius: 25px;
+            }
+
             .search-container {
                 flex-direction: column;
             }
 
             .search-input-wrapper {
                 width: 100%;
+                min-width: 0;
             }
 
             .search-engine-select, .search-btn {
@@ -304,38 +313,37 @@
 
         <!-- Grid de categorias -->
         <div class="categories-grid">
+
             <!-- Downloads de ISOs -->
             <div class="category">
                 <h2><span class="icon">💿</span> ISOs - Sistemas Operacionais</h2>
                 <ul class="links-list">
-                    <li><a href="https://os.click/en">OS.CLICK</a></li>
-                    <li><a href="https://www.debian.org/download.pt.html" target="_blank"><span class="icon">🐧</span> Debian (Download Oficial)</a></li>
-                     <li><a href="https://www.microsoft.com/en-us/software-download/windows11arm64" target="_blank"><span class="icon">🪟</span> Windows Arm64 11</a></li>
-                    <li><a href="https://www.microsoft.com/pt-br/software-download/windows11" target="_blank"><span class="icon">🪟</span> Windows 11</a></li>
-                    <li><a href="https://www.microsoft.com/pt-br/evalcenter/download-windows-11-iot-enterprise-ltsc-eval" target="_blank"><span class="icon">🪟</span> Windows 11 IoT Enterprise LTSC</a></li>
-                    <li><a href="https://www.microsoft.com/pt-br/evalcenter/download-windows-server-2025" target="_blank"><span class="icon">🪟</span> Windows Server 2025 (Avaliação)</a></li>
-                    <li><a href="https://www.microsoft.com/pt-br/evalcenter/download-windows-server-2022" target="_blank"><span class="icon">🪟</span> Windows Server 2022 (Avaliação)</a></li>
-                    <li><a href="https://www.microsoft.com/pt-br/evalcenter/download-windows-server-2019" target="_blank"><span class="icon">🪟</span> Windows Server 2019 (Avaliação)</a></li>
-                    <li><a href="https://www.freebsd.org/where/" target="_blank"><span class="icon">😈</span> FreeBSD (Download Oficial)</a></li>
-                    <li><a href="https://fedoraproject.org/pt_BR/server/download/" target="_blank"><span class="icon">🪣</span> Fedora Server</a></li>
-                    <li><a href="https://fedoraproject.org/pt_BR/workstation/download/" target="_blank"><span class="icon">🪣</span> Fedora Workstation</a></li>
+                    <li><a href="https://os.click/en" target="_blank" rel="noopener noreferrer">OS.CLICK</a></li>
+                    <li><a href="https://www.debian.org/download.pt.html" target="_blank" rel="noopener noreferrer"><span class="icon">🐧</span> Debian (Download Oficial)</a></li>
+                    <li><a href="https://www.microsoft.com/en-us/software-download/windows11arm64" target="_blank" rel="noopener noreferrer"><span class="icon">🪟</span> Windows Arm64 11</a></li>
+                    <li><a href="https://www.microsoft.com/pt-br/software-download/windows11" target="_blank" rel="noopener noreferrer"><span class="icon">🪟</span> Windows 11</a></li>
+                    <li><a href="https://www.microsoft.com/pt-br/evalcenter/download-windows-11-iot-enterprise-ltsc-eval" target="_blank" rel="noopener noreferrer"><span class="icon">🪟</span> Windows 11 IoT Enterprise LTSC</a></li>
+                    <li><a href="https://www.microsoft.com/pt-br/evalcenter/download-windows-server-2025" target="_blank" rel="noopener noreferrer"><span class="icon">🪟</span> Windows Server 2025 (Avaliação)</a></li>
+                    <li><a href="https://www.microsoft.com/pt-br/evalcenter/download-windows-server-2022" target="_blank" rel="noopener noreferrer"><span class="icon">🪟</span> Windows Server 2022 (Avaliação)</a></li>
+                    <li><a href="https://www.microsoft.com/pt-br/evalcenter/download-windows-server-2019" target="_blank" rel="noopener noreferrer"><span class="icon">🪟</span> Windows Server 2019 (Avaliação)</a></li>
+                    <li><a href="https://www.freebsd.org/where/" target="_blank" rel="noopener noreferrer"><span class="icon">😈</span> FreeBSD (Download Oficial)</a></li>
+                    <li><a href="https://fedoraproject.org/pt_BR/server/download/" target="_blank" rel="noopener noreferrer"><span class="icon">🪣</span> Fedora Server</a></li>
+                    <li><a href="https://fedoraproject.org/pt_BR/workstation/download/" target="_blank" rel="noopener noreferrer"><span class="icon">🪣</span> Fedora Workstation</a></li>
                 </ul>
             </div>
-
-
 
             <!-- IAs -->
             <div class="category">
                 <h2><span class="icon">🤖</span> IAs</h2>
                 <ul class="links-list">
-                    <li><a href="https://chat.deepseek.com/" target="_blank"><span class="icon">🤖</span> DeepSeek</a></li>
-                    <li><a href="https://chatgpt.com/" target="_blank"><span class="icon">🤖</span> ChatGPT</a></li>
-                    <li><a href="https://gemini.google.com" target="_blank"><span class="icon">🤖</span> Gemini</a></li>
-                    <li><a href="https://grok.com/" target="_blank"><span class="icon">🤖</span> Grok</a></li>
-                    <li><a href="https://duck.ai/chat?ia=chat" target="_blank"><span class="icon">🤖</span> Duck.ai</a></li>
-                    <li><a href="https://lmstudio.ai/download" target="_blank"><span class="icon">🤖</span> LM Studio</a></li>
-                    <li><a href="https://copilot.microsoft.com/" target="_blank"><span class="icon">🤖</span> MS Copilot</a></li>
-                     <li><a href="https://perchance.org/limitless-ai" target="_blank"><span class="icon">📷</span> Perchance.org</a></li>
+                    <li><a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer"><span class="icon">🤖</span> DeepSeek</a></li>
+                    <li><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="icon">🤖</span> ChatGPT</a></li>
+                    <li><a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer"><span class="icon">🤖</span> Gemini</a></li>
+                    <li><a href="https://grok.com/" target="_blank" rel="noopener noreferrer"><span class="icon">🤖</span> Grok</a></li>
+                    <li><a href="https://duck.ai/chat?ia=chat" target="_blank" rel="noopener noreferrer"><span class="icon">🤖</span> Duck.ai</a></li>
+                    <li><a href="https://lmstudio.ai/download" target="_blank" rel="noopener noreferrer"><span class="icon">🤖</span> LM Studio</a></li>
+                    <li><a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer"><span class="icon">🤖</span> MS Copilot</a></li>
+                    <li><a href="https://perchance.org/limitless-ai" target="_blank" rel="noopener noreferrer"><span class="icon">📷</span> Perchance.org</a></li>
                 </ul>
             </div>
 
@@ -343,35 +351,33 @@
             <div class="category">
                 <h2><span class="icon">📱</span> Redes Sociais</h2>
                 <ul class="links-list">
-                    <li><a href="https://web.whatsapp.com/" target="_blank"><span class="icon">💬</span> WhatsApp Web</a></li>
-                    <li><a href="https://www.instagram.com/" target="_blank"><span class="icon">📷</span> Instagram</a></li>
-                    <li><a href="https://www.tiktok.com/" target="_blank"><span class="icon">🎵</span> TikTok</a></li>
-                    <li><a href="https://odysee.com/$/uploads" target="_blank"><span class="icon">📺</span> Odysee.com Uploads</a></li>
-                    <li><a href="https://www.youtube.com/feed/subscriptions" target="_blank"><span class="icon">📺</span> Feed de inscrições no Youtube </a></li>
+                    <li><a href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer"><span class="icon">💬</span> WhatsApp Web</a></li>
+                    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><span class="icon">📷</span> Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"><span class="icon">🎵</span> TikTok</a></li>
+                    <li><a href="https://odysee.com/$/uploads" target="_blank" rel="noopener noreferrer"><span class="icon">📺</span> Odysee.com Uploads</a></li>
+                    <li><a href="https://www.youtube.com/feed/subscriptions" target="_blank" rel="noopener noreferrer"><span class="icon">📺</span> Feed de inscrições no Youtube</a></li>
                 </ul>
             </div>
 
-
-      <!--  Localização de Dispositivos -->
-       <div class="category">
-         <h2><span class="icon">📍</span> Localização de Dispositivos</h2>
-         <ul class="links-list">
-             <li><a href="https://www.google.com/android/find/?hl=pt-BR" target="_blank"><span class="icon">📱</span> Google Find My Device</a></li>
-             <li><a href="https://www.icloud.com/find" target="_blank"><span class="icon">🍎</span> iCloud Find</a></li>
-         </ul>
-        </div>
-
+            <!-- Localização de Dispositivos -->
+            <div class="category">
+                <h2><span class="icon">📍</span> Localização de Dispositivos</h2>
+                <ul class="links-list">
+                    <li><a href="https://www.google.com/android/find/?hl=pt-BR" target="_blank" rel="noopener noreferrer"><span class="icon">📱</span> Google Find My Device</a></li>
+                    <li><a href="https://www.icloud.com/find" target="_blank" rel="noopener noreferrer"><span class="icon">🍎</span> iCloud Find</a></li>
+                </ul>
+            </div>
 
             <!-- Email -->
             <div class="category">
                 <h2><span class="icon">📧</span> Email</h2>
                 <ul class="links-list">
-                    <li><a href="https://mail.google.com/mail/u/0/" target="_blank"><span class="icon">📧</span> Gmail</a></li>
-                    <li><a href="https://mail.zoho.com" target="_blank"><span class="icon">📧</span> Zoho Mail</a></li>
-                    <li><a href="https://mail.proton.me/" target="_blank"><span class="icon">📧</span> Proton Mail</a></li>
-                    <li><a href="https://mail.tutanota.com/mail" target="_blank"><span class="icon">📧</span> Tuta Mail</a></li>
-                    <li><a href="https://outlook.office.com/mail" target="_blank"><span class="icon">📧</span> Outlook Web</a></li>
-                    <li><a href="https://app.addy.io/" target="_blank"><span class="icon">📧</span> Addy.io (aliases de email)</a></li>
+                    <li><a href="https://mail.google.com/mail/u/0/" target="_blank" rel="noopener noreferrer"><span class="icon">📧</span> Gmail</a></li>
+                    <li><a href="https://mail.zoho.com" target="_blank" rel="noopener noreferrer"><span class="icon">📧</span> Zoho Mail</a></li>
+                    <li><a href="https://mail.proton.me/" target="_blank" rel="noopener noreferrer"><span class="icon">📧</span> Proton Mail</a></li>
+                    <li><a href="https://mail.tutanota.com/mail" target="_blank" rel="noopener noreferrer"><span class="icon">📧</span> Tuta Mail</a></li>
+                    <li><a href="https://outlook.office.com/mail" target="_blank" rel="noopener noreferrer"><span class="icon">📧</span> Outlook Web</a></li>
+                    <li><a href="https://app.addy.io/" target="_blank" rel="noopener noreferrer"><span class="icon">📧</span> Addy.io (aliases de email)</a></li>
                 </ul>
             </div>
 
@@ -379,8 +385,8 @@
             <div class="category">
                 <h2><span class="icon">📄</span> Documentos</h2>
                 <ul class="links-list">
-                    <li><a href="https://docs.google.com/document/u/0/?hl=pt-BR&pli=1" target="_blank"><span class="icon">📄</span> Google Docs</a></li>
-                    <li><a href="https://www.office.com/" target="_blank"><span class="icon">📄</span> Office 365</a></li>
+                    <li><a href="https://docs.google.com/document/u/0/?hl=pt-BR&pli=1" target="_blank" rel="noopener noreferrer"><span class="icon">📄</span> Google Docs</a></li>
+                    <li><a href="https://www.office.com/" target="_blank" rel="noopener noreferrer"><span class="icon">📄</span> Office 365</a></li>
                 </ul>
             </div>
 
@@ -388,9 +394,9 @@
             <div class="category">
                 <h2><span class="icon">☁️</span> Clouds</h2>
                 <ul class="links-list">
-                    <li><a href="https://mega.io/" target="_blank"><span class="icon">☁️</span> MEGA</a></li>
-                    <li><a href="https://drive.google.com/drive/" target="_blank"><span class="icon">☁️</span> Google Drive</a></li>
-                    <li><a href="https://www.microsoft.com/pt-br/microsoft-365/onedrive/online-cloud-storage" target="_blank"><span class="icon">☁️</span> OneDrive</a></li>
+                    <li><a href="https://mega.io/" target="_blank" rel="noopener noreferrer"><span class="icon">☁️</span> MEGA</a></li>
+                    <li><a href="https://drive.google.com/drive/" target="_blank" rel="noopener noreferrer"><span class="icon">☁️</span> Google Drive</a></li>
+                    <li><a href="https://www.microsoft.com/pt-br/microsoft-365/onedrive/online-cloud-storage" target="_blank" rel="noopener noreferrer"><span class="icon">☁️</span> OneDrive</a></li>
                 </ul>
             </div>
 
@@ -398,31 +404,30 @@
             <div class="category">
                 <h2><span class="icon">🌐</span> Intranet</h2>
                 <ul class="links-list">
-                    <li><a href="http://192.168.0.1/" target="_blank"><span class="icon">🌐</span> 192.168.0.1</a></li>
-                    <li><a href="http://192.168.1.1/" target="_blank"><span class="icon">🌐</span> 192.168.1.1</a></li>
-                    <li><a href="http://10.0.0.1/" target="_blank"><span class="icon">🌐</span> 10.0.0.1</a></li>
-                    <li><a href="https://127.0.0.1/" target="_blank"><span class="icon">🌐</span> 127.0.0.1 (localhost)</a></li>
+                    <li><a href="http://192.168.0.1/" target="_blank" rel="noopener noreferrer"><span class="icon">🌐</span> 192.168.0.1</a></li>
+                    <li><a href="http://192.168.1.1/" target="_blank" rel="noopener noreferrer"><span class="icon">🌐</span> 192.168.1.1</a></li>
+                    <li><a href="http://10.0.0.1/" target="_blank" rel="noopener noreferrer"><span class="icon">🌐</span> 10.0.0.1</a></li>
+                    <li><a href="https://127.0.0.1/" target="_blank" rel="noopener noreferrer"><span class="icon">🌐</span> 127.0.0.1 (localhost)</a></li>
                 </ul>
             </div>
 
-         <!-- MIT App Inventor -->
+            <!-- MIT App Inventor -->
             <div class="category">
                 <h2><span class="icon">📱</span> MIT App Inventor</h2>
                 <ul class="links-list">
-                    <li><a href="https://code2.appinventor.mit.edu/" target="_blank"><span class="icon">📱</span> Appinventor MIT sem login</a></li>
-                    <li><a href="https://ai2.appinventor.mit.edu/" target="_blank"><span class="icon">📱</span> Appinventor MIT com login</a></li>
+                    <li><a href="https://code2.appinventor.mit.edu/" target="_blank" rel="noopener noreferrer"><span class="icon">📱</span> Appinventor MIT sem login</a></li>
+                    <li><a href="https://ai2.appinventor.mit.edu/" target="_blank" rel="noopener noreferrer"><span class="icon">📱</span> Appinventor MIT com login</a></li>
                 </ul>
             </div>
-
 
             <!-- Domínios -->
             <div class="category">
                 <h2><span class="icon">🔗</span> Domínios</h2>
                 <ul class="links-list">
-                    <li><a href="https://registro.br/" target="_blank"><span class="icon">🔗</span> Registro.br</a></li>
-                    <li><a href="https://dash.cloudflare.com/" target="_blank"><span class="icon">🔗</span> Cloudflare</a></li>
-                    <li><a href="https://www.zoho.com/pt-br/mail/admin-console.html" target="_blank"><span class="icon">🔗</span> Zoho Admin</a></li>
-                    <li><a href="https://www.noip.com/pt-BR" target="_blank"><span class="icon">🔗</span> No-IP</a></li>
+                    <li><a href="https://registro.br/" target="_blank" rel="noopener noreferrer"><span class="icon">🔗</span> Registro.br</a></li>
+                    <li><a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer"><span class="icon">🔗</span> Cloudflare</a></li>
+                    <li><a href="https://www.zoho.com/pt-br/mail/admin-console.html" target="_blank" rel="noopener noreferrer"><span class="icon">🔗</span> Zoho Admin</a></li>
+                    <li><a href="https://www.noip.com/pt-BR" target="_blank" rel="noopener noreferrer"><span class="icon">🔗</span> No-IP</a></li>
                 </ul>
             </div>
 
@@ -430,8 +435,8 @@
             <div class="category">
                 <h2><span class="icon">💻</span> Códigos</h2>
                 <ul class="links-list">
-                    <li><a href="https://github.com/login" target="_blank"><span class="icon">💻</span> GitHub</a></li>
-                    <li><a href="https://codeberg.org/user/login?redirect_to=%2f" target="_blank"><span class="icon">💻</span> Codeberg</a></li>
+                    <li><a href="https://github.com/login" target="_blank" rel="noopener noreferrer"><span class="icon">💻</span> GitHub</a></li>
+                    <li><a href="https://codeberg.org/user/login?redirect_to=%2f" target="_blank" rel="noopener noreferrer"><span class="icon">💻</span> Codeberg</a></li>
                 </ul>
             </div>
 
@@ -439,7 +444,7 @@
             <div class="category">
                 <h2><span class="icon">📦</span> Repositórios</h2>
                 <ul class="links-list">
-                    <li><a href="https://sourceforge.net/" target="_blank"><span class="icon">📦</span> SourceForge</a></li>
+                    <li><a href="https://sourceforge.net/" target="_blank" rel="noopener noreferrer"><span class="icon">📦</span> SourceForge</a></li>
                 </ul>
             </div>
 
@@ -447,9 +452,9 @@
             <div class="category">
                 <h2><span class="icon">🌍</span> Sites</h2>
                 <ul class="links-list">
-                    <li><a href="https://www.wix.com/" target="_blank"><span class="icon">🌍</span> Wix</a></li>
-                    <li><a href="https://dash.infinityfree.com/accounts" target="_blank"><span class="icon">🌍</span> InfinityFree</a></li>
-                    <li><a href="https://bellard.org/" target="_blank"><span class="icon">🌍</span> Bellard.org (Fabrice Bellard)</a></li>
+                    <li><a href="https://www.wix.com/" target="_blank" rel="noopener noreferrer"><span class="icon">🌍</span> Wix</a></li>
+                    <li><a href="https://dash.infinityfree.com/accounts" target="_blank" rel="noopener noreferrer"><span class="icon">🌍</span> InfinityFree</a></li>
+                    <li><a href="https://bellard.org/" target="_blank" rel="noopener noreferrer"><span class="icon">🌍</span> Bellard.org (Fabrice Bellard)</a></li>
                 </ul>
             </div>
 
@@ -457,7 +462,50 @@
             <div class="category">
                 <h2><span class="icon">🔐</span> Segurança</h2>
                 <ul class="links-list">
-                    <li><a href="https://passwords.google.com/checkup/lite?pli=1" target="_blank"><span class="icon">🔐</span> Google Password Checkup</a></li>
+                    <li><a href="https://passwords.google.com/checkup/lite?pli=1" target="_blank" rel="noopener noreferrer"><span class="icon">🔐</span> Google Password Checkup</a></li>
+                    <li><a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer"><span class="icon">🔐</span> Have I Been Pwned</a></li>
+                    <li><a href="https://monitor.mozilla.org/" target="_blank" rel="noopener noreferrer"><span class="icon">🔐</span> Mozilla Monitor (vazamentos)</a></li>
+                    <li><a href="https://bitwarden.com/" target="_blank" rel="noopener noreferrer"><span class="icon">🔐</span> Bitwarden (gerenciador de senhas)</a></li>
+                    <li><a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer"><span class="icon">🔐</span> VirusTotal</a></li>
+                </ul>
+            </div>
+
+            <!-- Privacidade -->
+            <div class="category">
+                <h2><span class="icon">🕵️</span> Privacidade</h2>
+                <ul class="links-list">
+                    <li><a href="https://www.privacyguides.org/" target="_blank" rel="noopener noreferrer"><span class="icon">🕵️</span> Privacy Guides</a></li>
+                    <li><a href="https://privacytools.io/" target="_blank" rel="noopener noreferrer"><span class="icon">🕵️</span> PrivacyTools.io</a></li>
+                    <li><a href="https://privacytests.org/" target="_blank" rel="noopener noreferrer"><span class="icon">🕵️</span> PrivacyTests.org</a></li>
+                    <li><a href="https://ssd.eff.org/" target="_blank" rel="noopener noreferrer"><span class="icon">🛡️</span> EFF Surveillance Self-Defense</a></li>
+                    <li><a href="https://coveryourtracks.eff.org/" target="_blank" rel="noopener noreferrer"><span class="icon">👣</span> Cover Your Tracks (EFF)</a></li>
+                    <li><a href="https://amiunique.org/" target="_blank" rel="noopener noreferrer"><span class="icon">👣</span> Am I Unique?</a></li>
+                    <li><a href="https://browserleaks.com/" target="_blank" rel="noopener noreferrer"><span class="icon">👣</span> BrowserLeaks</a></li>
+                    <li><a href="https://ipleak.net/" target="_blank" rel="noopener noreferrer"><span class="icon">🌐</span> IPLeak.net</a></li>
+                    <li><a href="https://tosdr.org/" target="_blank" rel="noopener noreferrer"><span class="icon">📜</span> ToS;DR (termos de uso resumidos)</a></li>
+                    <li><a href="https://justdeleteme.xyz/" target="_blank" rel="noopener noreferrer"><span class="icon">🗑️</span> JustDeleteMe</a></li>
+                    <li><a href="https://privacybadger.org/" target="_blank" rel="noopener noreferrer"><span class="icon">🦡</span> Privacy Badger</a></li>
+                    <li><a href="https://www.torproject.org/" target="_blank" rel="noopener noreferrer"><span class="icon">🧅</span> Tor Project</a></li>
+                    <li><a href="https://signal.org/" target="_blank" rel="noopener noreferrer"><span class="icon">💬</span> Signal</a></li>
+                </ul>
+            </div>
+
+            <!-- Loterias -->
+            <div class="category">
+                <h2><span class="icon">🍀</span> Loterias</h2>
+                <ul class="links-list">
+                    <li><a href="https://loterias.caixa.gov.br/Paginas/default.aspx" target="_blank" rel="noopener noreferrer"><span class="icon">🍀</span> Loterias Caixa (portal)</a></li>
+                    <li><a href="https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx" target="_blank" rel="noopener noreferrer"><span class="icon">🍀</span> Mega-Sena</a></li>
+                    <li><a href="https://loterias.caixa.gov.br/Paginas/Lotofacil.aspx" target="_blank" rel="noopener noreferrer"><span class="icon">🍀</span> Lotofácil</a></li>
+                    <li><a href="https://loterias.caixa.gov.br/Paginas/Quina.aspx" target="_blank" rel="noopener noreferrer"><span class="icon">🍀</span> Quina</a></li>
+                    <li><a href="https://loterias.caixa.gov.br/Paginas/Lotomania.aspx" target="_blank" rel="noopener noreferrer"><span class="icon">🍀</span> Lotomania</a></li>
+                    <li><a href="https://loterias.caixa.gov.br/Paginas/Timemania.aspx" target="_blank" rel="noopener noreferrer"><span class="icon">🍀</span> Timemania</a></li>
+                    <li><a href="https://loterias.caixa.gov.br/Paginas/Dia-de-Sorte.aspx" target="_blank" rel="noopener noreferrer"><span class="icon">🍀</span> Dia de Sorte</a></li>
+                    <li><a href="https://loterias.caixa.gov.br/Paginas/Super-Sete.aspx" target="_blank" rel="noopener noreferrer"><span class="icon">🍀</span> Super Sete</a></li>
+                    <li><a href="https://loterias.caixa.gov.br/Paginas/Mais-Milionaria.aspx" target="_blank" rel="noopener noreferrer"><span class="icon">🍀</span> +Milionária</a></li>
+                    <li><a href="https://loterias.caixa.gov.br/Paginas/Loteca.aspx" target="_blank" rel="noopener noreferrer"><span class="icon">⚽</span> Loteca</a></li>
+                    <li><a href="https://loterias.caixa.gov.br/Paginas/Loteria-Federal.aspx" target="_blank" rel="noopener noreferrer"><span class="icon">🍀</span> Loteria Federal</a></li>
+                    <li><a href="https://www.loteriasonline.caixa.gov.br/" target="_blank" rel="noopener noreferrer"><span class="icon">💻</span> Loterias Online (apostas)</a></li>
                 </ul>
             </div>
 
@@ -465,29 +513,26 @@
             <div class="category">
                 <h2><span class="icon">👤</span> Meus Sites</h2>
                 <ul class="links-list">
-                    <li><a href="https://aratuba.abc.br" target="_blank"><span class="icon">🌐</span> aratuba.abc.br</a></li>
-                    <li><a href="https://ivanildo.net.br/gps/" target="_blank"><span class="icon">📍</span> ivanildo.net.br/gps</a></li>
-                    <li><a href="https://ivanildo.com.br" target="_blank"><span class="icon">🌐</span> ivanildo.com.br</a></li>
+                    <li><a href="https://aratuba.abc.br" target="_blank" rel="noopener noreferrer"><span class="icon">🌐</span> aratuba.abc.br</a></li>
+                    <li><a href="https://ivanildo.net.br/gps/" target="_blank" rel="noopener noreferrer"><span class="icon">📍</span> ivanildo.net.br/gps</a></li>
+                    <li><a href="https://ivanildo.com.br" target="_blank" rel="noopener noreferrer"><span class="icon">🌐</span> ivanildo.com.br</a></li>
                 </ul>
             </div>
+
         </div>
-<a href="https://loterias.caixa.gov.br/Paginas/default.aspx" target="_blank"><span class="icon">🌐</span> loterias.caixa.gov.br</a>
+
         <!-- Rodapé com lista de buscadores -->
         <div class="footer">
             <div class="footer-content">
                 <div class="buscador-list">
                     <span>Buscadores:</span>
-                    <a href="https://duckduckgo.com/" target="_blank">DuckDuckGo</a>
-                    <a href="https://www.google.com/" target="_blank">Google</a>
-                    <a href="https://pt.wikipedia.org/w/index.php?search=&title=Especial%3APesquisar" target="_blank">Wikipedia</a>
+                    <a href="https://duckduckgo.com/" target="_blank" rel="noopener noreferrer">DuckDuckGo</a>
+                    <a href="https://www.google.com/" target="_blank" rel="noopener noreferrer">Google</a>
+                    <a href="https://pt.wikipedia.org/w/index.php?search=&title=Especial%3APesquisar" target="_blank" rel="noopener noreferrer">Wikipedia</a>
                 </div>
 
-
-
-
-
                 <div class="copyright">
-
+                    Portal de links
                 </div>
             </div>
         </div>
@@ -518,7 +563,7 @@
             }
 
             let url = '';
-            switch(engine) {
+            switch (engine) {
                 case 'google':
                     url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
                     break;
@@ -530,7 +575,7 @@
                     break;
             }
 
-            window.open(url, '_blank');
+            window.open(url, '_blank', 'noopener');
         }
 
         // Permitir pesquisa com Enter
@@ -540,6 +585,5 @@
             }
         }
     </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"220eab06301d42349cfef9087264c908","r":1}' crossorigin="anonymous"></script>
 </body>
 </html>
