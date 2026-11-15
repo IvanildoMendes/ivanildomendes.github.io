@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Rápido de LaTeX — Ferramentas, Instalação e Manuais</title>
+    <style>
+        :root {
+            --bg: #f5f7fa;
+            --card: #ffffff;
+            --text: #1a1a2e;
+            --muted: #5a6270;
+            --accent: #2563eb;
+            --accent-soft: #dbeafe;
+            --border: #e2e8f0;
+            --code-bg: #1e293b;
+            --code-text: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--muted);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+
+        section {
+            margin-bottom: 2.5rem;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2 .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.8rem;
+            height: 1.8rem;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 0.9rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .card h3 a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .card h3 a:hover {
+            text-decoration: underline;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 0.35rem;
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .tag.green {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .tag.purple {
+            background: #f3e8ff;
+            color: #6b21a8;
+        }
+
+        .tag.orange {
+            background: #ffedd5;
+            color: #9a3412;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 1rem 1.25rem;
+            border-radius: 0.6rem;
+            overflow-x: auto;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin: 0.75rem 0;
+        }
+
+        pre .comment {
+            color: #94a3b8;
+        }
+
+        .os-tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .os-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+        }
+
+        .os-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .os-card p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .os-card ul {
+            list-style: none;
+            font-size: 0.88rem;
+        }
+
+        .os-card ul li {
+            margin-bottom: 0.3rem;
+            padding-left: 1.1rem;
+            position: relative;
+        }
+
+        .os-card ul li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .note {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 0.6rem;
+            padding: 0.9rem 1.1rem;
+            font-size: 0.88rem;
+            color: #92400e;
+            margin-top: 0.75rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 1.25rem 0.75rem; }
+            header h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.15rem; }
+            pre { font-size: 0.78rem; padding: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <span class="badge">Guia de referência rápida</span>
+        <h1>LaTeX — Ferramentas, Instalação e Manuais</h1>
+        <p>Tudo o que você precisa para começar: links oficiais, comandos de instalação para cada sistema e materiais em português.</p>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- 1. FERRAMENTAS -->
+    <!-- ============================================================ -->
+    <section>
+        <h2><span class="num">1</span> Ferramentas essenciais</h2>
+
+        <div class="card">
+            <h3>🌐 Editores online <span class="tag green">Comece aqui</span></h3>
+            <p>Não quer instalar nada? Use um editor no navegador.</p>
+            <ul style="list-style:none; margin-top:0.5rem;">
+                <li style="margin-bottom:0.4rem;">🔗 <a href="https://www.overleaf.com" target="_blank" rel="noopener">Overleaf</a> — o mais popular; colaboração em tempo real e centenas de templates prontos.</li>
+                <li>🔗 <a href="https://latexonline.cc" target="_blank" rel="noopener">LaTeX Online</a> — compilação rápida sem cadastro.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>📦 Distribuições (o "motor" do LaTeX)</h3>
+            <p>A distribuição é o conjunto de programas e pacotes que compilam seus documentos.</p>
+            <ul style="list-style:none; margin-top:0.5rem;">
+                <li style="margin-bottom:0.5rem;">
+                    <strong><a href="https://tug.org/texlive/" target="_blank" rel="noopener">TeX Live</a></strong> <span class="tag">Multiplataforma</span><br>
+                    <span style="font-size:0.88rem; color:var(--muted);">A distribuição mais completa e recomendada para Linux, BSD, Windows e macOS. Inclui quase todos os pacotes existentes.</span>
+                </li>
+                <li style="margin-bottom:0.5rem;">
+                    <strong><a href="https://miktex.org" target="_blank" rel="noopener">MiKTeX</a></strong> <span class="tag orange">Windows</span><br>
+                    <span style="font-size:0.88rem; color:var(--muted);">Leve e prática para Windows; instala pacotes sob demanda conforme você os utiliza.</span>
+                </li>
+                <li>
+                    <strong><a href="https://tug.org/mactex/" target="_blank" rel="noopener">MacTeX</a></strong> <span class="tag purple">macOS</span><br>
+                    <span style="font-size:0.88rem; color:var(--muted);">Distribuição oficial para macOS, baseada no TeX Live, com instalador nativo.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>✏️ Editores de código (IDE)</h3>
+            <p>Programas onde você escreve o código LaTeX com destaque de sintaxe e compilação integrada.</p>
+            <ul style="list-style:none; margin-top:0.5rem;">
+                <li style="margin-bottom:0.4rem;">🔗 <a href="https://www.texstudio.org" target="_blank" rel="noopener">TeXstudio</a> — gratuito, multiplataforma, com visualizador de PDF embutido e corretor ortográfico.</li>
+                <li style="margin-bottom:0.4rem;">🔗 <a href="https://www.xm1math.net/texmaker/" target="_blank" rel="noopener">TeXmaker</a> — leve e simples, também multiplataforma.</li>
+                <li>🔗 <a href="https://code.visualstudio.com" target="_blank" rel="noopener">VS Code</a> + <a href="https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop" target="_blank" rel="noopener">LaTeX Workshop</a> — para quem já usa VS Code.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 2. INSTALAÇÃO POR SISTEMA -->
+    <!-- ============================================================ -->
+    <section>
+        <h2><span class="num">2</span> Instalação por sistema operacional</h2>
+
+        <div class="os-tabs">
+
+            <!-- Linux -->
+            <div class="os-card">
+                <h3>🐧 Linux</h3>
+                <p><strong>Método recomendado:</strong> gerenciador de pacotes da distro ou instalador oficial do TeX Live.</p>
+                <p><strong>Debian / Ubuntu / Mint:</strong></p>
+                <pre><span class="comment"># Instalação completa (recomendado)</span>
+sudo apt install texlive-full
+
+<span class="comment"># Versão mínima + pacotes comuns</span>
+sudo apt install texlive-latex-base texlive-latex-recommended texlive-latex-extra</pre>
+                <p><strong>Fedora:</strong></p>
+                <pre>sudo dnf install texlive-scheme-full</pre>
+                <p><strong>Arch Linux:</strong></p>
+                <pre>sudo pacman -S texlive-most</pre>
+                <p><strong>Instalador oficial (qualquer distro):</strong></p>
+                <pre>cd /tmp
+wget https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz
+tar xf install-tl-unx.tar.gz
+cd install-tl-2*
+sudo perl ./install-tl --no-interaction</pre>
+                <p style="font-size:0.82rem; margin-top:0.5rem;">Após instalar, adicione ao <code>PATH</code>:</p>
+                <pre>export PATH=/usr/local/texlive/2026/bin/x86_64-linux:$PATH</pre>
+            </div>
+
+            <!-- BSD -->
+            <div class="os-card">
+                <h3>😈 BSD (FreeBSD / OpenBSD / NetBSD)</h3>
+                <p><strong>FreeBSD (pacotes binários):</strong></p>
+                <pre>sudo pkg install texlive-full</pre>
+                <p><strong>FreeBSD (ports):</strong></p>
+                <pre>cd /usr/ports/print/texlive-full
+sudo make install clean</pre>
+                <p><strong>OpenBSD:</strong></p>
+                <pre>doas pkg_add texlive-full</pre>
+                <p><strong>NetBSD (pkgsrc):</strong></p>
+                <pre>cd /usr/pkgsrc/print/texlive-full
+make install</pre>
+                <div class="note">
+                    💡 Para BSD, também é possível usar o instalador oficial do TeX Live (Unix) — o processo é o mesmo do Linux, trocando o binário final para <code>amd64-freebsd</code>, <code>i386-netbsd</code>, etc.
+                </div>
+            </div>
+
+            <!-- macOS -->
+            <div class="os-card">
+                <h3>🍎 macOS</h3>
+                <p><strong>Opção 1 — Homebrew (recomendado):</strong></p>
+                <pre><span class="comment"># Com aplicativos gráficos (TeXShop, LaTeXiT etc.)</span>
+brew install --cask mactex
+
+<span class="comment"># Apenas linha de comando (mais leve)</span>
+brew install --cask mactex-no-gui</pre>
+                <p><strong>Opção 2 — Instalador oficial:</strong></p>
+                <p>Baixe o <code>.pkg</code> em <a href="https://tug.org/mactex/mactex-download.html" target="_blank" rel="noopener">tug.org/mactex</a> e execute.</p>
+                <p><strong>Após instalar, reinicie o terminal</strong> ou execute:</p>
+                <pre>eval "$(/usr/libexec/path_helper)"</pre>
+                <p style="font-size:0.82rem; margin-top:0.5rem;">O MacTeX já inclui o TeX Live completo e o editor TeXShop.</p>
+            </div>
+
+            <!-- Windows -->
+            <div class="os-card">
+                <h3>🪟 Windows</h3>
+                <p><strong>Opção 1 — MiKTeX (mais leve):</strong></p>
+                <pre><span class="comment"># Via winget (Windows 10/11)</span>
+winget install -e --id MiKTeX.MiKTeX</pre>
+                <p>Ou baixe o instalador em <a href="https://miktex.org/download" target="_blank" rel="noopener">miktex.org/download</a>.</p>
+                <p><strong>Opção 2 — TeX Live (completo):</strong></p>
+                <pre><span class="comment"># Baixe e execute o instalador gráfico:</span>
+<span class="comment"># https://mirror.ctan.org/systems/texlive/tlnet/install-tl-windows.exe</span></pre>
+                <p>Para instalação silenciosa (sem interface):</p>
+                <pre>install-tl-windows.bat --no-gui</pre>
+                <p><strong>Editor recomendado:</strong> instale o TeXstudio via winget:</p>
+                <pre>winget install -e --id TeXstudio.TeXstudio</pre>
+                <div class="note">
+                    💡 O MiKTeX instala pacotes automaticamente conforme você compila. O TeX Live já vem com tudo, mas ocupa mais espaço (7+ GB).
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. MANUAIS OFICIAIS E REFERÊNCIAS -->
+    <!-- ============================================================ -->
+    <section>
+        <h2><span class="num">3</span> Manuais oficiais e referências em PDF</h2>
+
+        <div class="card">
+            <h3>📘 Manuais gerais</h3>
+            <ul style="list-style:none; margin-top:0.5rem;">
+                <li style="margin-bottom:0.5rem;">
+                    🔗 <a href="https://tug.org/texlive/doc/texlive-en/texlive-en.pdf" target="_blank" rel="noopener"><strong>TeX Live — Guia Oficial (PDF)</strong></a><br>
+                    <span style="font-size:0.88rem; color:var(--muted);">Documentação completa do TeX Live: instalação, configuração e uso.</span>
+                </li>
+                <li style="margin-bottom:0.5rem;">
+                    🔗 <a href="https://www.latex-project.org/help/documentation/" target="_blank" rel="noopener"><strong>LaTeX Project — Documentação Oficial</strong></a><br>
+                    <span style="font-size:0.88rem; color:var(--muted);">Página central com links para os principais manuais (user's guide, companion, etc.).</span>
+                </li>
+                <li>
+                    🔗 <a href="https://ctan.org/pkg/comprehensive" target="_blank" rel="noopener"><strong>Comprehensive LaTeX Symbol List (PDF)</strong></a><br>
+                    <span style="font-size:0.88rem; color:var(--muted);">A referência definitiva com mais de 20.000 símbolos e seus comandos. Disponível em <a href="https://mirror.ctan.org/info/symbols/comprehensive/symbols-a4.pdf" target="_blank" rel="noopener">versão A4</a>.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>📗 Livros de referência (clássicos)</h3>
+            <ul style="list-style:none; margin-top:0.5rem;">
+                <li style="margin-bottom:0.5rem;">
+                    <strong>LaTeX: A Document Preparation System</strong> — Leslie Lamport (criador do LaTeX). O guia original e definitivo.
+                </li>
+                <li>
+                    <strong>The LaTeX Companion</strong> — Mittelbach, Fischer & Wright. A "bíblia" avançada; a 3ª edição (2023) cobre o estado atual do LaTeX.
+                </li>
+            </ul>
+            <p style="margin-top:0.75rem; font-size:0.88rem;">🔗 Amostras e trechos oficiais em PDF estão disponíveis na <a href="https://www.latex-project.org/help/books/" target="_blank" rel="noopener">página de livros do LaTeX Project</a>.</p>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4. RECURSOS EM PORTUGUÊS -->
+    <!-- ============================================================ -->
+    <section>
+        <h2><span class="num">4</span> Recursos para brasileiros 🇧🇷</h2>
+
+        <div class="card">
+            <h3>📄 ABNT e normas brasileiras</h3>
+            <ul style="list-style:none; margin-top:0.5rem;">
+                <li style="margin-bottom:0.6rem;">
+                    🔗 <a href="https://www.ctan.org/pkg/abntex2" target="_blank" rel="noopener"><strong>abnTeX2 — CTAN</strong></a><br>
+                    <span style="font-size:0.88rem; color:var(--muted);">A classe LaTeX para documentos ABNT (TCC, dissertações, teses). Inclui o manual e pacotes de citação.</span>
+                </li>
+                <li style="margin-bottom:0.6rem;">
+                    🔗 <a href="https://mirrors.ctan.org/macros/latex/contrib/abntex2/doc/abntex2.pdf" target="_blank" rel="noopener"><strong>Manual da classe abnTeX2 (PDF)</strong></a><br>
+                    <span style="font-size:0.88rem; color:var(--muted);">Documentação oficial em português, com todos os comandos e exemplos.</span>
+                </li>
+                <li>
+                    🔗 <a href="https://www.ctan.org/pkg/academic-paper-abnt" target="_blank" rel="noopener"><strong>academic-paper-abnt</strong></a><br>
+                    <span style="font-size:0.88rem; color:var(--muted);">Pacote complementar que ajusta o abnTeX2 para maior conformidade com as normas ABNT mais recentes. Inclui templates de monografia.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>📚 Tutoriais e apostilas em PDF (gratuitos)</h3>
+            <ul style="list-style:none; margin-top:0.5rem;">
+                <li style="margin-bottom:0.6rem;">
+                    🔗 <a href="https://zenodo.org/records/1488168" target="_blank" rel="noopener"><strong>Introdução ao LaTeX | Overleaf (Apostila — 15h)</strong></a><br>
+                    <span style="font-size:0.88rem; color:var(--muted);">Curso completo em português, do básico ao uso de templates acadêmicos.</span>
+                </li>
+                <li style="margin-bottom:0.6rem;">
+                    🔗 <a href="https://www.telecom.uff.br/~alexandre/latex/tutorial_latex.pdf" target="_blank" rel="noopener"><strong>Tutorial PET-Tele UFF (PDF)</strong></a><br>
+                    <span style="font-size:0.88rem; color:var(--muted);">Apostila didática da Universidade Federal Fluminense, cobrindo desde a instalação até figuras e tabelas.</span>
+                </li>
+                <li style="margin-bottom:0.6rem;">
+                    🔗 <a href="https://www.inf.ufpr.br/lesoliveira/download/LaTeX/LaTeX_interativo.pdf" target="_blank" rel="noopener"><strong>Uma Introdução Interativa do LaTeX — UFPR (PDF)</strong></a><br>
+                    <span style="font-size:0.88rem; color:var(--muted);">Material da Universidade Federal do Paraná com exemplos práticos e interativos.</span>
+                </li>
+                <li>
+                    🔗 <a href="https://omp.ibict.br/index.php/omp/catalog/book/76" target="_blank" rel="noopener"><strong>Guia LaTeX para Editores das Ciências Sociais (IBICT)</strong></a><br>
+                    <span style="font-size:0.88rem; color:var(--muted);">Foco em editoração científica e estrutura de publicações.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>🌎 Comunidade e outros links úteis</h3>
+            <ul style="list-style:none; margin-top:0.5rem;">
+                <li style="margin-bottom:0.4rem;">🔗 <a href="https://www.ctan.org" target="_blank" rel="noopener">CTAN</a> — repositório oficial de pacotes e documentação LaTeX.</li>
+                <li style="margin-bottom:0.4rem;">🔗 <a href="https://tex.stackexchange.com" target="_blank" rel="noopener">TeX — LaTeX Stack Exchange</a> — a maior comunidade de perguntas e respostas sobre LaTeX.</li>
+                <li>🔗 <a href="https://www.overleaf.com/learn" target="_blank" rel="noopener">Overleaf Learn</a> — tutoriais rápidos e interativos (em inglês, mas muito acessíveis).</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <p>Guia de referência rápida para LaTeX · Links verificados em 2026 · Salve este arquivo como <code>.html</code> e abra no navegador.</p>
+    </footer>
+
+</div>
+</body>
+</html>
